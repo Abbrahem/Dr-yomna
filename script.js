@@ -158,14 +158,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     }
 
-    // Parallax effect for hero section
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const heroSection = document.querySelector('.hero-section');
-        if (heroSection) {
-            heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-    });
 
     // Add loading animation to buttons
     const buttons = document.querySelectorAll('.btn');
@@ -361,5 +353,58 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }, 10);
     };
+
+    // Video functionality
+    const videoThumbnails = document.querySelectorAll('.video-thumbnail');
+    const videoModal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalTitle = document.getElementById('videoModalLabel');
+    
+    // Video data using local video files
+    const videoData = {
+        video1: {
+            title: 'الحلقة الأولى - التغذية الصحية أثناء الحمل',
+            url: 'img & vid/v1.mp4'
+        },
+        video2: {
+            title: 'الحلقة الثانية - كيفية إنقاص الوزن بأمان',
+            url: 'img & vid/v2.mp4'
+        },
+        video3: {
+            title: 'الحلقة الثالثة - نصائح عملية ووصفات صحية',
+            url: 'img & vid/v3.mp4'
+        }
+    };
+    
+    videoThumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', function() {
+            const videoId = this.getAttribute('data-video');
+            const video = videoData[videoId];
+            
+            if (video) {
+                modalTitle.textContent = video.title;
+                modalVideo.src = video.url;
+                
+                // Show modal
+                const modal = new bootstrap.Modal(videoModal);
+                modal.show();
+            }
+        });
+    });
+    
+    // Pause video when modal is closed
+    videoModal.addEventListener('hidden.bs.modal', function() {
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+    });
+    
+    // Add video cards to scroll reveal
+    const videoCards = document.querySelectorAll('.video-card');
+    videoCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s ease';
+        revealObserver.observe(card);
+    });
 
 });

@@ -44,6 +44,9 @@
                         <a class="nav-link" href="#testimonials">آراء العملاء</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="#videos">فيديوهات</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="#contact">التواصل</a>
                     </li>
                 </ul>
@@ -57,7 +60,7 @@
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="container">
-            <div class="row align-items-center min-vh-100">
+            <div class="row align-items-center">
                 <div class="col-lg-6" data-aos="fade-right">
                     <h1 class="display-4 fw-bold mb-4">
                         <span class="text-success">د. يمنى</span><br>
@@ -306,8 +309,97 @@
         </div>
     </section>
 
+    <!-- Video Series Section -->
+    <section id="videos" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">سلسلة فيديوهات</h2>
+                <p class="lead">لو انتي حامل و عايزة تنزلي وزنك بس خايفة صحتك تتأثر!</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-card">
+                        <div class="video-thumbnail" data-video="video1">
+                            <video class="video-preview" muted>
+                                <source src="img & vid/v1.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <h5>الحلقة الأولى</h5>
+                                    <p>التغذية الصحية أثناء الحمل</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-card">
+                        <div class="video-thumbnail" data-video="video2">
+                            <video class="video-preview" muted>
+                                <source src="img & vid/v2.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <h5>الحلقة الثانية</h5>
+                                    <p>كيفية إنقاص الوزن بأمان</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="video-card">
+                        <div class="video-thumbnail" data-video="video3">
+                            <video class="video-preview" muted>
+                                <source src="img & vid/v3.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <h5>الحلقة الثالثة</h5>
+                                    <p>نصائح عملية ووصفات صحية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">فيديو د. يمنى</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="video-container">
+                        <video id="modalVideo" class="w-100" controls>
+                            <source src="" type="video/mp4">
+                            متصفحك لا يدعم عرض الفيديو.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Contact Section -->
-    <section id="contact" class="py-5 bg-light">
+    <section id="contact" class="py-5">
         <div class="container">
             <div class="text-center mb-5" data-aos="fade-up">
                 <h2 class="section-title">تواصل معي</h2>
